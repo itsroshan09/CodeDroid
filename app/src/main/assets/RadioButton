@@ -1,0 +1,91 @@
+
+
+
+🔰 activity_program15.xml 🔰
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program15"
+    android:gravity="center"
+    android:orientation="vertical">
+
+
+    <RadioGroup
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/rg">
+
+        <RadioButton
+            android:id="@+id/male"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Male"/>
+
+        <RadioButton
+            android:id="@+id/female"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Female"/>
+
+    </RadioGroup>
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="show3"
+        android:text="Submit"
+        />
+
+</LinearLayout>
+
+
+
+
+
+
+🔰 program15.java 🔰
+
+
+
+package com.dailylife.madcodesall;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class program15 extends AppCompatActivity {
+    RadioGroup rg;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program15);
+
+        rg=findViewById(R.id.rg);
+
+    }
+
+    public void show3(View v) {
+        int selectedId = rg.getCheckedRadioButtonId();
+
+        if (selectedId != -1) {
+            RadioButton selectedRadioButton = findViewById(selectedId);
+            String gender = selectedRadioButton.getText().toString();
+            Toast.makeText(this, "Gender: " + gender, Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Please select a gender", Toast.LENGTH_SHORT).show();
+        }
+    }
+}
+
+

@@ -1,0 +1,119 @@
+
+
+🔰 activity_program17.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".program17">
+
+    <ProgressBar
+        android:layout_width="match_parent"
+        android:layout_height="90dp" />
+
+    <ProgressBar
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_margin="20dp"
+        android:indeterminate="true" />
+
+    <ProgressBar
+        android:id="@+id/pb2"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="20dp"
+        android:indeterminate="false"
+        android:progress="0"
+        android:progressDrawable="@drawable/ring" />
+
+    <ProgressBar
+        android:id="@+id/pb1"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:indeterminate="false" />
+
+</LinearLayout>
+
+
+
+
+
+🔰 program17.java 🔰
+
+
+
+
+package com.dailylife.madcodesall;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.widget.ProgressBar;
+
+import java.util.Timer;
+import java.util.TimerTask;
+
+public class program17 extends AppCompatActivity {
+    ProgressBar pb1, pb2;
+    Handler handler = new Handler();
+    int c = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program17);
+
+        pb1 = findViewById(R.id.pb1);
+        pb2 = findViewById(R.id.pb2);
+
+        Timer t = new Timer();
+
+        TimerTask ts = new TimerTask() {
+            @Override
+            public void run() {
+                c++;
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        pb1.setProgress(c);
+                        pb2.setProgress(c);
+
+                    }
+                });
+                if (c == 100) {
+                    cancel();
+                }
+            }
+        };
+        t.schedule(ts, 0, 100);
+
+    }
+}
+
+
+
+
+
+🔰 ring.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:innerRadiusRatio="2.5"
+    android:shape="ring"
+    android:thickness="10dp">
+    <solid android:color="#f00f"></solid>
+</shape>
+

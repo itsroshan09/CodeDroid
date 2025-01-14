@@ -1,0 +1,94 @@
+
+
+🔰 activity_program8.xml 🔰
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program8">
+
+
+
+    <EditText
+        android:id="@+id/et1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="7"
+        android:inputType="textPersonName"
+        android:editable="true"
+        android:textColorHint="#f00"
+        android:hint="Your Name"
+        android:layout_centerInParent="true"/>
+
+    <Button
+        android:id="@+id/b"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:onClick="display"
+        android:layout_below="@id/et1"
+        android:layout_centerInParent="true"/>
+
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textStyle="bold"
+        android:textSize="30sp"
+        android:layout_centerInParent="true"
+        android:layout_below="@id/b"/>
+
+
+</RelativeLayout>
+
+
+
+
+
+
+
+🔰 program8.java 🔰
+
+
+
+
+package com.dailylife.madcodesall;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program8 extends AppCompatActivity {
+
+    EditText et;
+    TextView tv;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program8);
+
+        et = findViewById(R.id.et1);
+        tv = findViewById(R.id.tv);
+
+    }
+
+    public void display(View v) {
+
+        tv.setText(et.getText().toString().trim());
+    }
+}

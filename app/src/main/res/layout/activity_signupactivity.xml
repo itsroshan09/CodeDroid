@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF"
+    android:gravity="center">
+
+    <!-- Title -->
+
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:letterSpacing="0.1"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:gravity="center"
+        android:shadowColor="#3F51B5"
+        android:shadowDx="4"
+        android:shadowDy="4"
+        android:shadowRadius="3"
+        android:text="CodeDroid"
+        android:textAlignment="center"
+        android:textColor="#4A65FA"
+        android:textSize="35sp"
+        android:textStyle="bold|italic" />
+
+
+    <TextView
+        android:id="@+id/title2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:layout_margin="10dp"
+        android:layout_marginTop="10dp"
+        android:text="Your Android Code Guide: Click, Learn, Create!"
+        android:textColor="#6777CF"
+        android:textSize="18sp"
+        android:textStyle="italic" />
+
+    <!-- Child RelativeLayout -->
+
+    <TextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/rel2"
+        android:layout_centerHorizontal="true"
+        android:text="Sign Up"
+        android:textColor="#3F51B5"
+        android:textSize="30sp"
+        android:textStyle="bold|italic" />
+
+    <RelativeLayout
+        android:id="@+id/rel2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="40dp"
+        android:background="@drawable/box"
+        android:padding="20dp"
+
+        >
+
+
+        <!-- Login Title -->
+
+
+        <!-- Username EditText -->
+        <EditText
+            android:id="@+id/username"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:drawableLeft="@drawable/baseline_account_circle_24"
+            android:ems="10"
+            android:hint=" Set Username"
+            android:inputType="text"
+            android:textSize="18sp" />
+
+        <!-- Password EditText -->
+        <EditText
+            android:id="@+id/password"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/username"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:drawableLeft="@drawable/baseline_catching_pokemon_24"
+            android:ems="10"
+            android:hint=" Set Password"
+            android:inputType="textPassword"
+            android:textSize="18sp" />
+
+
+        <ImageView
+            android:id="@+id/eye"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@id/password"
+            android:layout_toRightOf="@id/password"
+            android:background="@null"
+            android:src="@drawable/eye1" />
+
+        <!-- Login Button -->
+        <Button
+            android:id="@+id/signup"
+            android:layout_width="127dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/password"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#3F51B5"
+            android:padding="8dp"
+            android:text="Sign Up"
+            android:textSize="24sp" />
+
+        <!-- Create Account TextView -->
+        <TextView
+            android:id="@+id/login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/signup"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:text="Go to Login"
+            android:textColor="#2196F3"
+            android:textSize="20sp" />
+
+    </RelativeLayout>
+
+    <!-- Warning Message TextView -->
+    <TextView
+        android:id="@+id/warn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="40dp"
+        android:text="Don't Share Your Username and Password\nYour ID may get blocked due to multiple login"
+        android:textColor="#F00"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/contact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/warn"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="#03A9F4"
+        android:text="Contact Us"
+        android:textSize="14sp" />
+
+</RelativeLayout>

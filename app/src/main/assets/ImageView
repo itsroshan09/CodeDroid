@@ -1,0 +1,98 @@
+
+
+
+🔰 activity_program12.xml 🔰
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program12"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/img1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/android"
+        android:background="@null"
+        android:scaleType="fitXY"
+
+        />
+
+    <ImageButton
+        android:id="@+id/imgbtn"
+        android:layout_margin="30dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button"
+        android:src="@drawable/button"
+        />
+
+</LinearLayout>
+
+
+
+
+
+🔰 program12.java 🔰
+
+
+
+package com.dailylife.madcodesall;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+
+public class program12 extends AppCompatActivity {
+
+    ImageView iv;
+    int i = 0;
+    ImageButton imgbtn;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program12);
+        iv=findViewById(R.id.img1);
+        imgbtn=findViewById(R.id.imgbtn);
+        imgbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (i % 2 == 0)
+                    iv.setImageResource(R.drawable.roshan);
+                else
+                    iv.setImageResource(R.drawable.android);
+
+                i++;
+            }
+        });
+
+
+    }
+}
+
+🔰 button.xml 🔰
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@color/white"/>
+    <item android:state_pressed="false" android:drawable="@drawable/buttondefault"/>
+</selector>
+
+
+

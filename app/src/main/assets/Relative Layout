@@ -1,0 +1,67 @@
+
+ 🔰 activity_program4.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="5dp"
+    tools:context=".program4">
+
+
+    <TextView
+        android:id="@+id/a1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:text="layout_alignParentTop='true'" />
+
+    <TextView
+        android:id="@+id/a6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="layout_alignParentBottom='true'" />
+
+    <TextView
+        android:id="@+id/a4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/a5"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:text="android:layout_alignParentLeft='true'\nlayout_centerVertical='true'\nlayout_above='@id/a5'" />
+
+    <TextView
+        android:id="@+id/a3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/a5"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:text="layout_alignParentRight='true'\nlayout_centerVertical='true'\nlayout_below='@id/a5'" />
+
+    <TextView
+        android:id="@+id/a5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="layout_centerInParent='true'" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/a1"
+        android:layout_alignParentEnd="true"
+        android:text="layout_alignBottom='@id/a3'" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/a6"
+        android:layout_alignParentEnd="true"
+        android:text="layout_alignTop='@id/a6'" />
+</RelativeLayout>

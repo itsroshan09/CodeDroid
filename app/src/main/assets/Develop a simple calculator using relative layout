@@ -1,0 +1,144 @@
+
+
+🔰 activity_program63.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="40dp"
+    tools:context=".program63">
+
+
+    <EditText
+        android:id="@+id/num1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:ems="7"
+        android:hint="Number 1"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/num2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:ems="7"
+        android:hint="Number2"
+        android:inputType="number" />
+
+
+    <Button
+        android:id="@+id/addbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="Addition" />
+
+    <Button
+        android:id="@+id/subbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/addbtn"
+        android:layout_centerInParent="true"
+        android:text="Subtraction" />
+
+    <Button
+        android:id="@+id/mulbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/subbtn"
+        android:layout_centerInParent="true"
+        android:text="Multiplication" />
+
+    <Button
+        android:id="@+id/divbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/mulbtn"
+        android:layout_centerInParent="true"
+        android:text="Division" />
+
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/divbtn"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="30dp"
+        android:hint="Result Will Be Displayed Here"
+        android:textSize="20sp" />
+
+
+</RelativeLayout>
+
+
+
+🔰 program63.java 🔰
+
+package com.dailylife.madcodesall;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program63 extends AppCompatActivity {
+
+    EditText num1, num2;
+    TextView tv;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_program63);
+
+
+        num1 = findViewById(R.id.num1);
+        num2 = findViewById(R.id.num2);
+        tv = findViewById(R.id.tv);
+
+        findViewById(R.id.addbtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tv.setText("Addition: " + (Integer.parseInt(num1.getText().toString()) + Integer.parseInt(num2.getText().toString())));
+            }
+        });
+
+
+        findViewById(R.id.subbtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tv.setText("Subtraction: " + (Integer.parseInt(num1.getText().toString()) - Integer.parseInt(num2.getText().toString())));
+            }
+        });
+        findViewById(R.id.mulbtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tv.setText("Multiplication: " + (Integer.parseInt(num1.getText().toString()) * Integer.parseInt(num2.getText().toString())));
+            }
+        });
+        findViewById(R.id.divbtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tv.setText("Division: " + (Integer.parseInt(num1.getText().toString()) / Integer.parseInt(num2.getText().toString())));
+            }
+        });
+
+
+    }
+}

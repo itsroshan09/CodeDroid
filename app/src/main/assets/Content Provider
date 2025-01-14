@@ -1,0 +1,88 @@
+
+
+🔰 activity_program40.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".program40">
+
+    <ListView
+        android:id="@+id/lv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:listSelector="#5C03A9F4" />
+
+
+</LinearLayout>
+
+
+
+🔰 program40.java 🔰
+
+package com.dailylife.madcodesall;
+
+import android.Manifest;
+import android.content.ContentResolver;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.ContactsContract;
+import android.widget.CursorAdapter;
+import android.widget.ListView;
+import android.widget.SimpleCursorAdapter;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program40 extends AppCompatActivity {
+
+    ContentResolver cr;
+    Uri uri = ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
+    ListView lv;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program40);
+        cr = getContentResolver();
+        lv = findViewById(R.id.lv);
+
+        if (checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_CONTACTS},
+                    101);
+        }
+
+        String[] from = new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                ContactsContract.CommonDataKinds.Phone.NUMBER};
+
+        int[] to = new int[]{R.id.name2, R.id.number2};
+
+        Cursor cursor = cr.query(uri, null, null, null, null);
+        SimpleCursorAdapter adapter = new SimpleCursorAdapter(this, R.layout.contact, cursor, from, to);
+
+
+        lv.setAdapter(adapter);
+
+    }
+
+
+}
+
+
+Note:- Add Below Permission in AndroidManifest.xml file
+
+<uses-permission android:name="android.permission.READ_CONTACTS"/>

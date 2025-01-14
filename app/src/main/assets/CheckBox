@@ -1,0 +1,112 @@
+
+
+
+
+
+🔰 activity_program14.xml 🔰
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program14"
+    android:gravity="center">
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/c"
+        android:text="C"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/c2"
+        android:text="C++"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_below="@id/c"/>
+
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/c3"
+        android:text="Java"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_below="@id/c2"/>
+
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/c4"
+        android:text="Python"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_below="@id/c3"/>
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/c4"
+        android:text="Selected"
+        android:onClick="show2" />
+
+</RelativeLayout>
+
+
+
+
+
+🔰 program14.java 🔰
+
+
+
+package com.dailylife.madcodesall;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.Toast;
+
+public class program14 extends AppCompatActivity {
+    CheckBox c1,c2,c3,c4;
+    String str="";
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program14);
+
+        c1=findViewById(R.id.c);
+        c2=findViewById(R.id.c2);
+        c3=findViewById(R.id.c3);
+        c4=findViewById(R.id.c4);
+    }
+
+    public void show2(View v){
+        if(c1.isChecked()){
+            str+=" C";
+        }
+        if(c2.isChecked()){
+            str+=" C++";
+        }
+        if(c3.isChecked()){
+            str+=" Java";
+        }
+        if(c4.isChecked()){
+            str+=" Python";
+        }
+
+        Toast.makeText(this,"Selected are "+str,Toast.LENGTH_SHORT).show();
+        str="";
+    }
+}
+

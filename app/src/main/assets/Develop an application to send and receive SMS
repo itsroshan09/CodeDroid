@@ -1,0 +1,139 @@
+
+🔰 activity_program57.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program57">
+
+
+    <EditText
+        android:id="@+id/number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="10dp"
+        android:ems="10"
+        android:hint="Enter Your Mobile Number"
+        android:inputType="phone" />
+
+    <EditText
+        android:id="@+id/message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/number"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:ems="10"
+        android:hint="Type Your Message Here" />
+
+    <Button
+        android:id="@+id/sendbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/message"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:onClick="sendsms"
+        android:text="Send SMS" />
+
+</RelativeLayout>
+
+
+🔰 program57.java 🔰
+
+package com.dailylife.madcodesall;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.drm.DrmStore;
+import android.os.Bundle;
+import android.provider.Telephony;
+import android.telephony.SmsManager;
+import android.telephony.SmsMessage;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program57 extends AppCompatActivity {
+
+
+    SmsManager smg;
+    EditText number, message;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_program57);
+
+
+        requestPermissions(new String[]{Manifest.permission.SEND_SMS}, 101);
+
+        number = findViewById(R.id.number);
+        message = findViewById(R.id.message);
+
+        smg = SmsManager.getDefault();
+        findViewById(R.id.sendbtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendsms();
+            }
+        });
+
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Telephony.Sms.Intents.SMS_RECEIVED_ACTION);
+        registerReceiver(new MySMSReceiver(), filter);
+
+    }
+
+
+    public void sendsms() {
+        smg.sendTextMessage(number.getText().toString(), null, message.getText().toString(), null, null);
+        Toast.makeText(getApplicationContext(), "SMS Sent", Toast.LENGTH_SHORT).show();
+        number.setText("");
+        message.setText("");
+    }
+
+    private class MySMSReceiver extends BroadcastReceiver {
+
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+
+            Bundle b = intent.getExtras();
+            Object[] smsobj = (Object[]) b.get("pdus");
+            for (Object sms : smsobj) {
+
+                SmsMessage msg = SmsMessage.createFromPdu((byte[]) sms);
+
+                Toast.makeText(getApplicationContext(), "Sms Received From: " + msg.getOriginatingAddress(), Toast.LENGTH_LONG).show();
+            }
+
+        }
+    }
+
+
+}
+
+
+
+Add Permissions in Manifest File:-
+
+        <uses-permission android:name="android.permission.RECEIVE_SMS" />
+        <uses-permission android:name="android.permission.SEND_SMS"/>

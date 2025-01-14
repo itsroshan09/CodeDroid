@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#fff"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".showcode">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+
+            <TextView
+                android:id="@+id/filecontents"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:autoHandwritingEnabled="true"
+                android:autoLink="all"
+                android:autoSizeTextType="uniform"
+                android:cursorVisible="true"
+                android:fontFamily="Times New Roman"
+                android:keepScreenOn="true"
+                android:shadowColor="#7E91918B"
+                android:text="Code Unavailable"
+                android:textColor="#000"
+                android:textColorHighlight="#85F3AD"
+                android:textIsSelectable="false"
+                android:textSize="16sp"
+                android:verticalScrollbarPosition="right"
+
+                />
+
+            <ImageButton
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_gravity="center"
+                android:background="@null"
+                android:contentDescription="btn"
+                android:onClick="runcode"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img"
+                android:text="Run" />
+
+
+        </LinearLayout>
+
+
+    </ScrollView>
+
+
+</LinearLayout>

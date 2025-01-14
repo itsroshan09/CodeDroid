@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/xobtn"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="20dp"
+    android:background="#F1E5C3"
+    android:gravity="center"
+    android:padding="10dp"
+    android:text="sdds"
+    android:textColor="#FF9900"
+    android:textSize="30sp"
+    android:textStyle="bold">
+
+</TextView>

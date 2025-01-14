@@ -1,0 +1,73 @@
+
+
+
+🔰 activity_program13.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program13">
+    <ImageView
+        android:id="@+id/image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/bulbon"
+        />
+    <ToggleButton
+        android:id="@+id/tb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/image"
+        android:textOn="OFF"
+        android:checked="true"
+        android:textOff="ON"
+        android:layout_centerHorizontal="true"/>
+</RelativeLayout>
+
+
+
+
+
+
+
+🔰 program13.java 🔰
+
+
+
+package com.dailylife.madcodesall;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+
+public class program13 extends AppCompatActivity {
+    ToggleButton tb;
+    ImageView iv;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program13);
+
+        tb=findViewById(R.id.tb);
+        iv=findViewById(R.id.image);
+
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if(isChecked){
+                    iv.setImageResource(R.drawable.bulbon);
+                }else{
+                    iv.setImageResource(R.drawable.bulboff);
+                }
+            }
+        });
+    }
+}
+

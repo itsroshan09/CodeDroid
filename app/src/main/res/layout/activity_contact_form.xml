@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#fff"
+    android:padding="16dp">
+
+    <!-- App Title -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:letterSpacing="0.1"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:shadowColor="#3F51B5"
+        android:shadowDx="4"
+        android:shadowDy="4"
+        android:shadowRadius="3"
+        android:text="CodeDroid"
+        android:textAlignment="center"
+        android:textColor="#4A65FA"
+        android:textSize="40sp"
+        android:textStyle="bold|italic" />
+
+    <!-- Tagline -->
+    <TextView
+        android:id="@+id/title2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:text="Your Android Code Guide: Click, Learn, Create!"
+        android:textColor="#6777CF"
+        android:textSize="18sp"
+        android:textStyle="italic" />
+
+    <!-- Name Field -->
+    <EditText
+        android:id="@+id/editTextName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title2"
+        android:layout_marginTop="50dp"
+        android:hint="Name"
+        android:padding="10dp" />
+
+    <!-- Mobile Number Field -->
+    <EditText
+        android:id="@+id/editTextMobileNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextName"
+        android:layout_marginTop="10dp"
+        android:hint="Mobile Number"
+        android:inputType="phone"
+        android:padding="10dp" />
+
+    <!-- Message Field -->
+    <EditText
+        android:id="@+id/editTextMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextMobileNumber"
+        android:layout_marginTop="10dp"
+        android:hint="Message"
+        android:lines="4"
+        android:minLines="3"
+        android:padding="10dp" />
+
+    <!-- Submit Button -->
+    <Button
+        android:id="@+id/buttonSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextMessage"
+        android:layout_marginTop="20dp"
+        android:background="#3F51B5"
+        android:padding="10dp"
+        android:text="Submit Feedback"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp" />
+
+</RelativeLayout>

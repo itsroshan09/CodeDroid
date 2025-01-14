@@ -1,0 +1,106 @@
+
+🔰 activity_program60.xml🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program60"
+    android:background="#fff">
+
+
+    <EditText
+        android:id="@+id/email"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="200dp"
+        android:ems="10"
+        android:hint="Receivers Email"
+        android:inputType="textEmailAddress" />
+
+
+    <EditText
+        android:id="@+id/subject"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/email"
+        android:layout_centerInParent="true"
+        android:ems="10"
+        android:hint="Subject"
+        android:inputType="textEmailSubject" />
+
+    <EditText
+        android:id="@+id/body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/subject"
+        android:layout_centerInParent="true"
+        android:ems="10"
+        android:hint="Subject"
+        android:inputType="text" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Send Email"
+        android:layout_below="@id/body"
+        android:layout_centerInParent="true"
+        android:onClick="sendmail"
+        android:layout_marginTop="20dp"/>
+
+</RelativeLayout>
+
+
+🔰 program60.java🔰
+
+
+package com.dailylife.madcodesall;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program60 extends AppCompatActivity {
+
+
+    EditText email, subject, body;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program60);
+
+        email = findViewById(R.id.email);
+        subject = findViewById(R.id.subject);
+        body = findViewById(R.id.body);
+
+
+    }
+
+
+    public void sendmail(View v) {
+        Intent i = new Intent();
+        i.setData(Uri.parse("mailto:"));
+        i.putExtra(Intent.EXTRA_EMAIL, email.getText().toString());
+        i.putExtra(Intent.EXTRA_SUBJECT, subject.getText().toString());
+        i.putExtra(Intent.EXTRA_TEXT, body.getText().toString());
+        startActivity(i);
+
+
+    }
+
+
+}

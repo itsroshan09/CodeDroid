@@ -1,0 +1,135 @@
+
+
+
+🔰 activity_program19.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".program19">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="XO Game"
+        android:textColor="#EFCA0D"
+        android:textSize="50sp"
+        android:textStyle="bold|italic" />
+
+    <GridView
+        android:id="@+id/gridview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="200dp"
+        android:listSelector="#F4D0D0"
+        android:numColumns="3" />
+
+</LinearLayout>
+
+
+
+
+
+🔰 program19.java 🔰
+
+
+
+
+package com.dailylife.madcodesall;
+
+
+import static java.lang.System.exit;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.GridView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class program19 extends AppCompatActivity {
+
+
+    String[] str = {"", "", "", "", "", "", "", "", ""};
+
+    GridView gv;
+    TextView tv;
+    int i = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program19);
+        gv = findViewById(R.id.gridview);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.xotextview, str);
+        gv.setAdapter(adapter);
+
+        gv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                tv = (TextView) view;
+               if (tv.getText().toString().equals("")) {
+                                   if (i % 2 == 0) {
+
+                                       tv.setText("O");
+                                   } else {
+                                       tv.setText("X");
+                                   }
+                                   i++;
+                               }
+                if (i == 9) {
+                    Toast.makeText(getApplicationContext(), "Game Over", Toast.LENGTH_SHORT).show();
+                }
+                if (i == 10) {
+                    Toast.makeText(getApplicationContext(), "Game Already Over........Exiting The App", Toast.LENGTH_SHORT).show();
+                    LayoutInflater inflater = LayoutInflater.from(getApplicationContext());
+                    View v = inflater.inflate(R.layout.xotextview, parent, false);
+                    TextView tv2 = v.findViewById(R.id.xobtn);
+                    tv2.setText("");
+                    System.exit(1);
+
+                }
+            }
+        });
+
+    }
+
+
+}
+
+
+
+
+
+🔰 xotextview.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/xobtn"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="20dp"
+    android:background="#F4F2F2"
+    android:gravity="center"
+    android:padding="10dp"
+    android:text=""
+    android:textColor="#FF9900"
+    android:textSize="30sp"
+    android:textStyle="bold">
+
+</TextView>
+

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#fff"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/account"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="5dp"
+        android:src="@drawable/baseline_account_circle" />
+    <!--
+        <ImageView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="80dp"
+            android:layout_centerHorizontal="true"
+            android:background="@null"
+            android:gravity="center"
+            android:src="@drawable/title"
+            android:text="CodeDroid"
+            android:textColor="#FFF348"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+    !-->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_alignBaseline="@id/account"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:letterSpacing="0.1"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:shadowColor="#AE0A0A0B"
+        android:shadowDx="6"
+        android:shadowDy="6"
+        android:shadowRadius="3"
+        android:text="CodeDroid"
+        android:textAlignment="center"
+        android:textColor="#078CF6"
+        android:textSize="30sp"
+        android:textStyle="bold|italic" />
+
+    <TextView
+        android:id="@+id/tip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="10dp"
+        android:onClick="opentip"
+        android:text="💡"
+        android:textSize="40sp" />
+
+    <AutoCompleteTextView
+        android:id="@+id/search"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@id/title"
+        android:layout_marginTop="10dp"
+        android:completionHint="-----------"
+        android:completionThreshold="1"
+        android:drawableRight="@drawable/baseline_bubble_chart_24"
+        android:drawableBottom="@null"
+        android:hint="Search Here......."
+        android:minHeight="48dp"
+        android:padding="15dp"
+        android:textColorHint="#C1B0B0"
+        android:textSize="20sp" />
+
+
+    <ListView
+        android:id="@+id/mainlistview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_below="@id/search"
+        android:layout_margin="20dp"
+        android:divider="@null"
+        android:dividerHeight="10dp"
+        android:listSelector="#DEEDF8" />
+
+
+</RelativeLayout>

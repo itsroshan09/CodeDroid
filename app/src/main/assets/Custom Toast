@@ -1,0 +1,119 @@
+
+
+🔰 activity_program22.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".program22">
+
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Default Toast" />
+
+
+    <Button
+        android:id="@+id/showbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Click ME !" />
+
+
+</LinearLayout>
+
+
+🔰 program22.java 🔰
+
+
+
+package com.dailylife.madcodesall;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class program22 extends AppCompatActivity {
+    Button b1, b2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_program22);
+
+        b1 = findViewById(R.id.showbtn);
+        b2 = findViewById(R.id.button);
+
+
+        b1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                LayoutInflater inflater = LayoutInflater.from(getApplicationContext());
+                View view = inflater.inflate(R.layout.customtoast, null);
+                TextView tv = view.findViewById(R.id.customtoasttext);
+                tv.setText("This is Custom Toast \nBy Roshan Patil");
+
+                Toast t = new Toast(getApplicationContext());
+                t.setGravity(Gravity.BOTTOM, 0, 0);
+                t.setDuration(Toast.LENGTH_SHORT);
+                t.setView(view);
+                t.show();
+
+            }
+        });
+
+
+        b2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(getApplicationContext(), "This is Default Toast", Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+}
+
+
+
+
+
+🔰 customtoast.xml 🔰
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6E3D2"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:src="@drawable/roshan" />
+
+    <TextView
+        android:id="@+id/customtoasttext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="" />
+
+</LinearLayout>

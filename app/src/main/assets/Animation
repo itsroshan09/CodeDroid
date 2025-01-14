@@ -1,0 +1,192 @@
+
+
+🔰 activity_program51.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".program51">
+
+    <ImageView
+        android:id="@+id/iv"
+        android:layout_width="200dp"
+        android:layout_height="300dp"
+        android:layout_centerInParent="true"
+        android:src="@drawable/songimage" />
+
+    <Button
+        android:id="@+id/btn1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/iv"
+        android:onClick="translate"
+        android:text="Translation" />
+
+
+    <Button
+        android:id="@+id/btn2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/iv"
+        android:layout_toRightOf="@id/btn1"
+        android:onClick="rotate"
+        android:text="Rotate" />
+
+
+    <Button
+        android:id="@+id/btn3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/iv"
+        android:layout_toRightOf="@id/btn2"
+        android:onClick="scale"
+        android:text="Scaling" />
+
+
+    <Button
+        android:id="@+id/btn4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/iv"
+        android:layout_toRightOf="@id/btn3"
+        android:onClick="fade"
+        android:text="Fading" />
+
+
+</RelativeLayout>
+
+
+
+🔰 program51.java 🔰
+
+
+package com.dailylife.madcodesall;
+
+import android.os.Bundle;
+import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class program51 extends AppCompatActivity {
+
+    ImageView iv;
+    Animation anim;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_program51);
+
+
+        iv = findViewById(R.id.iv);
+
+
+    }
+
+
+    public void translate(View v) {
+        anim = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.translate);
+        iv.startAnimation(anim);
+    }
+
+    public void rotate(View v) {
+        anim = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.rotate);
+        iv.startAnimation(anim);
+    }
+
+    public void scale(View v) {
+        anim = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.scale);
+        iv.startAnimation(anim);
+    }
+
+    public void fade(View v) {
+        anim = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.fade);
+        iv.startAnimation(anim);
+    }
+
+
+}
+
+
+
+🔰 translate.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="2000"
+    android:repeatMode="reverse"
+    android:startOffset="1000">
+
+    <translate
+        android:fromXDelta="-100%p"
+        android:fromYDelta="0dp"
+        android:repeatCount="1"
+        android:repeatMode="reverse"
+        android:toXDelta="100%p"
+        android:toYDelta="500dp" />
+
+
+</set>
+
+
+🔰 rotate.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <rotate
+        android:duration="4000"
+        android:fromDegrees="0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toDegrees="360" />
+</set>
+
+
+🔰 fade.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <alpha
+        android:duration="1000"
+        android:fromAlpha="0"
+        android:repeatMode="reverse"
+        android:toAlpha="1" />
+
+    <alpha
+        android:duration="1000"
+        android:fromAlpha="1"
+        android:repeatMode="reverse"
+        android:startOffset="2000"
+        android:toAlpha="0" />
+</set>
+
+
+
+🔰 scale.xml 🔰
+
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <scale
+        android:duration="2000"
+        android:fromXScale="100%"
+        android:fromYScale="100%"
+        android:toXScale="50%"
+        android:toYScale="50%" />
+</set>
